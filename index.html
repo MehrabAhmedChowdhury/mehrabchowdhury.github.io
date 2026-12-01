@@ -1,14 +1,14 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mehrab Ahmed Chowdhury | Power BI Developer</title><meta name="description" content="Power BI developer and software engineer building enterprise dashboards, DAX models and secure reporting."><meta property="og:title" content="Mehrab Ahmed Chowdhury | Power BI Developer"><meta property="og:description" content="Power BI developer and software engineer building enterprise dashboards, DAX models and secure reporting.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📊%3C/text%3E%3C/svg%3E">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css"></head><body><a class="skip" href="#main">Skip to content</a>
-<div class="wrap"><nav><a class="logo" href="">mc.</a><div><a href="" aria-current="page">Home</a><a href="projects.html">Projects</a><a href="resume.html">Résumé</a><a href="contact.html">Contact</a></div></nav><main id="main"><section class="hero"><div><p class="tag">Open to Power BI and analytics roles</p><h1>Mehrab Ahmed Chowdhury</h1>
+<div class="wrap"><nav><a class="logo" href="">mc<span>.</span></a><div><a href="" aria-current="page">Home</a><a href="projects.html">Projects</a><a href="resume.html">Résumé</a><a href="contact.html">Contact</a></div></nav><main id="main"><section class="hero"><div><p class="tag">Open to Power BI and analytics roles</p><h1>Mehrab Ahmed <span class="gradient">Chowdhury.</span></h1><p class="role">Software Engineer / Power BI Developer</p>
 <p class="lead">I’m a Power BI developer and software engineer at Foundation Building Materials. I build dashboards, DAX models and secure reporting that sales, finance and operations teams rely on every day.</p>
 <div class="btns"><a class="btn main" href="projects.html">Explore projects</a><a class="btn" href="resume.html">View résumé</a><a class="btn" href="contact.html">Get in touch</a></div>
 <p class="meta">Power BI · DAX · SQL Server · Power Query · Row-level security</p></div>
-<div class="dash"><header><b>Sales overview</b><small>Sample data</small></header><div class="chips" id="chips"></div>
-<div class="kpi"><span>Total revenue</span><strong id="tot"></strong></div><div class="bars" id="bars"></div></div></section>
+<div class="hero-visual"><div class="portrait"><img src="IMG_8796.jpeg" alt="Mehrab Ahmed Chowdhury"><div class="portrait-label"><strong>Mehrab Ahmed Chowdhury</strong><small>Software Engineer · BI Developer</small></div></div><div class="dash"><header><b>Sales overview</b><small>Sample data</small></header><div class="chips" id="chips"></div>
+<div class="kpi"><span>Total revenue</span><strong id="tot"></strong></div><div class="bars" id="bars"></div></div></div></section>
 <section><div class="head"><h2>Featured work</h2><a href="projects.html">All projects</a></div><div class="grid">
 <a class="card" href="projects.html#rls"><small>Security</small><h3>Row-level security by role and location</h3><p>Hierarchy-based access so every user sees only what they should.</p></a>
 <a class="card" href="projects.html#dax"><small>DAX</small><h3>KPIs, time intelligence and multi-currency</h3><p>Reusable measures for profitability, projections and reporting in several currencies.</p></a>
@@ -18,6 +18,6 @@ const mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec
 const bars=document.getElementById('bars'),chips=document.getElementById('chips');
 function draw(){chips.innerHTML=Object.keys(R).map(n=>`<button aria-pressed="${n===reg}">${n}</button>`).join('');
 chips.querySelectorAll('button').forEach(b=>b.onclick=()=>{reg=b.textContent;draw()});
-const d=base.map(v=>v*R[reg]),m=Math.max(...d);bars.innerHTML=d.map((v,i)=>`<i tabindex="0" style="height:${v/m*100}%" data-v="$${(v/10).toFixed(1)}M" aria-label="${mo[i]} $${(v/10).toFixed(1)}M"></i>`).join('');
+const d=base.map(v=>v*R[reg]),m=Math.max(...base);bars.innerHTML=d.map((v,i)=>`<i tabindex="0" style="height:${v/m*100}%;animation-delay:${i*45}ms" data-v="$${(v/10).toFixed(1)}M" aria-label="${mo[i]} $${(v/10).toFixed(1)}M"></i>`).join('');
 document.getElementById('tot').textContent='$'+(d.reduce((a,b)=>a+b)/10).toFixed(1)+'M';}
 draw();</script></body></html>
