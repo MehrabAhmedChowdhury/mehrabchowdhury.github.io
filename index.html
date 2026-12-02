@@ -7,7 +7,14 @@
 <p class="lead">I’m a Power BI developer and software engineer at Foundation Building Materials. I build dashboards, DAX models and secure reporting that sales, finance and operations teams rely on every day.</p>
 <div class="btns"><a class="btn main" href="projects.html">Explore projects</a><a class="btn" href="resume.html">View résumé</a><a class="btn" href="contact.html">Get in touch</a></div>
 <p class="meta">Power BI · DAX · SQL Server · Power Query · Row-level security</p></div>
-<div class="hero-visual"><div class="portrait"><img src="IMG_8796.jpeg" alt="Mehrab Ahmed Chowdhury"><div class="portrait-label"><strong>Mehrab Ahmed Chowdhury</strong><small>Software Engineer · BI Developer</small></div></div><div class="dash"><header><b>Sales overview</b><small>Sample data</small></header><div class="chips" id="chips"></div>
+<div class="hero-visual"><div class="photo-gallery" role="region" aria-label="Personal photographs" aria-roledescription="carousel">
+<div class="portrait" id="photo-track" tabindex="0" aria-label="Swipe or use arrow keys to browse photographs">
+<figure><img src="IMG_9152.jpeg" alt="Professional portrait in a black suit"><figcaption>Professional portrait</figcaption></figure>
+<figure><img src="IMG_9153.jpeg" alt="Graduation at the University of Bridgeport"><figcaption>University of Bridgeport · Graduation</figcaption></figure>
+<figure><img src="IMG_8796.jpeg" alt="Portrait in traditional attire"><figcaption>A personal moment</figcaption></figure>
+</div><button class="photo-arrow prev" type="button" aria-label="Previous photo">&#10094;</button><button class="photo-arrow next" type="button" aria-label="Next photo">&#10095;</button>
+<div class="photo-controls"><div class="photo-dots"><button aria-label="Professional portrait" aria-current="true"></button><button aria-label="Graduation photo" aria-current="false"></button><button aria-label="Traditional outfit photo" aria-current="false"></button></div><button class="photo-play" type="button" aria-label="Pause slideshow">Pause</button></div>
+</div><div class="dash"><header><b>Sales overview</b><small>Sample data</small></header><div class="chips" id="chips"></div>
 <div class="kpi"><span>Total revenue</span><strong id="tot"></strong></div><div class="bars" id="bars"></div></div></div></section>
 <section><div class="head"><h2>Featured work</h2><a href="projects.html">All projects</a></div><div class="grid">
 <a class="card" href="projects.html#rls"><small>Security</small><h3>Row-level security by role and location</h3><p>Hierarchy-based access so every user sees only what they should.</p></a>
@@ -20,4 +27,17 @@ function draw(){chips.innerHTML=Object.keys(R).map(n=>`<button aria-pressed="${n
 chips.querySelectorAll('button').forEach(b=>b.onclick=()=>{reg=b.textContent;draw()});
 const d=base.map(v=>v*R[reg]),m=Math.max(...base);bars.innerHTML=d.map((v,i)=>`<i tabindex="0" style="height:${v/m*100}%;animation-delay:${i*45}ms" data-v="$${(v/10).toFixed(1)}M" aria-label="${mo[i]} $${(v/10).toFixed(1)}M"></i>`).join('');
 document.getElementById('tot').textContent='$'+(d.reduce((a,b)=>a+b)/10).toFixed(1)+'M';}
-draw();</script></body></html>
+draw();
+const track=document.getElementById('photo-track'), gallery=track.parentElement, dots=[...gallery.querySelectorAll('.photo-dots button')], play=gallery.querySelector('.photo-play'), reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let active=0, paused=reduced.matches, hovering=false;
+function show(i){active=(i+3)%3;track.scrollTo({left:active*track.clientWidth,behavior:reduced.matches?'instant':'smooth'});update();}
+function update(){dots.forEach((d,i)=>d.setAttribute('aria-current',String(i===active)));}
+function playback(){play.textContent=paused?'Play':'Pause';play.setAttribute('aria-label',paused?'Play slideshow':'Pause slideshow');}
+gallery.querySelector('.prev').onclick=()=>show(active-1);gallery.querySelector('.next').onclick=()=>show(active+1);dots.forEach((d,i)=>d.onclick=()=>show(i));
+track.addEventListener('scroll',()=>{active=Math.max(0,Math.min(2,Math.round(track.scrollLeft/track.clientWidth)));update();},{passive:true});
+track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();show(active+(e.key==='ArrowRight'?1:-1));}});
+play.onclick=()=>{paused=!paused;playback();};playback();
+gallery.addEventListener('mouseenter',()=>hovering=true);gallery.addEventListener('mouseleave',()=>hovering=false);
+track.addEventListener('touchstart',()=>{paused=true;playback();},{passive:true});
+setInterval(()=>{if(!paused&&!hovering&&!gallery.contains(document.activeElement)&&!document.hidden)show(active+1);},5500);
+</script></body></html>
