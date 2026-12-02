@@ -2,18 +2,18 @@
 <title>Mehrab Ahmed Chowdhury | Power BI Developer</title><meta name="description" content="Power BI developer and software engineer building enterprise dashboards, DAX models and secure reporting."><meta property="og:title" content="Mehrab Ahmed Chowdhury | Power BI Developer"><meta property="og:description" content="Power BI developer and software engineer building enterprise dashboards, DAX models and secure reporting.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📊%3C/text%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css"></head><body><a class="skip" href="#main">Skip to content</a>
+<link rel="stylesheet" href="style.css?v=4"></head><body><a class="skip" href="#main">Skip to content</a>
 <div class="wrap"><nav><a class="logo" href="">mc<span>.</span></a><div><a href="" aria-current="page">Home</a><a href="projects.html">Projects</a><a href="resume.html">Résumé</a><a href="contact.html">Contact</a></div></nav><main id="main"><section class="hero"><div><p class="tag">Open to Power BI and analytics roles</p><h1>Mehrab Ahmed <span class="gradient">Chowdhury.</span></h1><p class="role">Software Engineer / Power BI Developer</p>
 <p class="lead">I’m a Power BI developer and software engineer at Foundation Building Materials. I build dashboards, DAX models and secure reporting that sales, finance and operations teams rely on every day.</p>
 <div class="btns"><a class="btn main" href="projects.html">Explore projects</a><a class="btn" href="resume.html">View résumé</a><a class="btn" href="contact.html">Get in touch</a></div>
-<p class="meta">Power BI · DAX · SQL Server · Power Query · Row-level security</p></div>
+<p class="meta">Power BI · DAX · SQL Server · Power Query · Row-level security</p><div class="socials" aria-label="Social media"><a class="social linkedin" href="https://www.linkedin.com/in/mehrab-ahmed-chowdhury" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9v11M5 5v.1M10 20V9m0 5a5 5 0 0 1 10 0v6"/></svg><span>LinkedIn</span></a><a class="social instagram" href="https://www.instagram.com/m__chowdhury11/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg><span>Instagram</span></a><a class="social facebook" href="https://www.facebook.com/MehrabAhmedChowdhuryOfficial" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 21v-9h3l.5-4H14V6c0-1 .5-2 3-2V1c-5-1-7 2-7 5v2H7v4h3v9"/></svg><span>Facebook</span></a><a class="social whatsapp" href="https://wa.me/15162505382" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.5-5A9 9 0 1 1 8 20z"/><path d="M8 7c-3 4 5 11 9 8l-3-2-1 1c-2-1-3-2-4-4l1-1z"/></svg><span>WhatsApp</span></a></div></div>
 <div class="hero-visual"><div class="photo-gallery" role="region" aria-label="Personal photographs" aria-roledescription="carousel">
 <div class="portrait" id="photo-track" tabindex="0" aria-label="Swipe or use arrow keys to browse photographs">
 <figure><img src="IMG_9152.jpeg" alt="Professional portrait in a black suit"><figcaption>Professional portrait</figcaption></figure>
 <figure><img src="IMG_9153.jpeg" alt="Graduation at the University of Bridgeport"><figcaption>University of Bridgeport · Graduation</figcaption></figure>
 <figure><img src="IMG_8796.jpeg" alt="Portrait in traditional attire"><figcaption>A personal moment</figcaption></figure>
-</div><button class="photo-arrow prev" type="button" aria-label="Previous photo">&#10094;</button><button class="photo-arrow next" type="button" aria-label="Next photo">&#10095;</button>
-<div class="photo-controls"><div class="photo-dots"><button aria-label="Professional portrait" aria-current="true"></button><button aria-label="Graduation photo" aria-current="false"></button><button aria-label="Traditional outfit photo" aria-current="false"></button></div><button class="photo-play" type="button" aria-label="Pause slideshow">Pause</button></div>
+</div><span class="photo-count" aria-live="polite">1 / 3</span><button class="photo-arrow prev" type="button" aria-label="Previous photo">&#10094;</button><button class="photo-arrow next" type="button" aria-label="Next photo">&#10095;</button>
+<div class="photo-controls"><div class="photo-dots"><button aria-label="Professional portrait" aria-current="true"></button><button aria-label="Graduation photo" aria-current="false"></button><button aria-label="Traditional outfit photo" aria-current="false"></button></div></div>
 </div><div class="dash"><header><b>Sales overview</b><small>Sample data</small></header><div class="chips" id="chips"></div>
 <div class="kpi"><span>Total revenue</span><strong id="tot"></strong></div><div class="bars" id="bars"></div></div></div></section>
 <section><div class="head"><h2>Featured work</h2><a href="projects.html">All projects</a></div><div class="grid">
@@ -28,16 +28,10 @@ chips.querySelectorAll('button').forEach(b=>b.onclick=()=>{reg=b.textContent;dra
 const d=base.map(v=>v*R[reg]),m=Math.max(...base);bars.innerHTML=d.map((v,i)=>`<i tabindex="0" style="height:${v/m*100}%;animation-delay:${i*45}ms" data-v="$${(v/10).toFixed(1)}M" aria-label="${mo[i]} $${(v/10).toFixed(1)}M"></i>`).join('');
 document.getElementById('tot').textContent='$'+(d.reduce((a,b)=>a+b)/10).toFixed(1)+'M';}
 draw();
-const track=document.getElementById('photo-track'), gallery=track.parentElement, dots=[...gallery.querySelectorAll('.photo-dots button')], play=gallery.querySelector('.photo-play'), reduced=matchMedia('(prefers-reduced-motion: reduce)');
-let active=0, paused=reduced.matches, hovering=false;
-function show(i){active=(i+3)%3;track.scrollTo({left:active*track.clientWidth,behavior:reduced.matches?'instant':'smooth'});update();}
-function update(){dots.forEach((d,i)=>d.setAttribute('aria-current',String(i===active)));}
-function playback(){play.textContent=paused?'Play':'Pause';play.setAttribute('aria-label',paused?'Play slideshow':'Pause slideshow');}
+const track=document.getElementById('photo-track'), gallery=track.parentElement, dots=[...gallery.querySelectorAll('.photo-dots button')], counter=gallery.querySelector('.photo-count');
+let active=0;
+function update(){active=Math.max(0,Math.min(dots.length-1,Math.round(track.scrollLeft/track.clientWidth)));dots.forEach((d,i)=>d.setAttribute('aria-current',String(i===active)));counter.textContent=`${active+1} / ${dots.length}`;gallery.querySelector('.prev').disabled=active===0;gallery.querySelector('.next').disabled=active===dots.length-1;}
+function show(i){track.scrollTo({left:Math.max(0,Math.min(dots.length-1,i))*track.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
 gallery.querySelector('.prev').onclick=()=>show(active-1);gallery.querySelector('.next').onclick=()=>show(active+1);dots.forEach((d,i)=>d.onclick=()=>show(i));
-track.addEventListener('scroll',()=>{active=Math.max(0,Math.min(2,Math.round(track.scrollLeft/track.clientWidth)));update();},{passive:true});
-track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();show(active+(e.key==='ArrowRight'?1:-1));}});
-play.onclick=()=>{paused=!paused;playback();};playback();
-gallery.addEventListener('mouseenter',()=>hovering=true);gallery.addEventListener('mouseleave',()=>hovering=false);
-track.addEventListener('touchstart',()=>{paused=true;playback();},{passive:true});
-setInterval(()=>{if(!paused&&!hovering&&!gallery.contains(document.activeElement)&&!document.hidden)show(active+1);},5500);
+track.addEventListener('scroll',update,{passive:true});track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();show(active+(e.key==='ArrowRight'?1:-1));}});window.addEventListener('resize',()=>{track.scrollLeft=active*track.clientWidth;update();});update();
 </script></body></html>
